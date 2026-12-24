@@ -1,4 +1,7 @@
 require("dotenv").config();
+const databaseUrl = process.env.DATABASE_URL;
+if (!databaseUrl) throw new Error("DATABASE_URL is not set. Add it in server/.env locally, or in the Vercel project's Environment Variables and redeploy.");
+if (!/^mysql:\/\//.test(databaseUrl)) throw new Error("DATABASE_URL must be a mysql:// connection string (mysql://USER:PASSWORD@HOST:3306/DATABASE). It cannot reference another variable.");
 if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 16) throw new Error("Set JWT_SECRET (16+ chars) in server/.env");
 module.exports = {
   port: +process.env.PORT || 4000,
